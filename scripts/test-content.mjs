@@ -229,7 +229,7 @@ const privacyDetails = [
   'FormSubmit',
   'cesta-zmeny@email.cz',
   'jméno a příjmení',
-  'e-mail nebo telefon',
+  'e-mail a mobilní telefon',
   'zvolenou péči',
   'text zprávy'
 ];

@@ -28,6 +28,7 @@
 
 ### Changed
 
+- Poptávkový formulář chce povinně e-mail i mobilní telefon, každé v samostatné kolonce. Telefon bere jen české mobilní číslo. Ochrana údajů uvádí, že se z formuláře berou oba kontakty.
 - U jednotlivých ohlasů na stránce referencí i v úvodním přehledu už není štítek „Vědomý dotek“. Citace, ve kterých klientka službu sama pojmenuje, zůstává.
 - Od šířky 961 px je úvodní fotka sezení celá, ve výšce hero a vpravo. Levý okraj přechází do tmavého pozadí. Na mobilu a tabletu zůstává výřez přes celou plochu, protože zdroj má 688×462 px a přes celou šířku desktopu se rozmazával.
 - Pravopis služby je sjednocený na „dotek“ (2. pád „doteku“, 7. pád „dotekem“) v nadpisech, ceníku, štítcích, citaci i v názvu Terapie vědomého doteku.
