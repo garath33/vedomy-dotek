@@ -213,18 +213,48 @@ test.describe('Interaktivní prvky a použitelnost na mobilu i desktopu', () => 
 
     const form = page.locator('#contact-form');
     const nameInput = page.locator('#name');
-    const contactInput = page.locator('#contact-input');
+    const emailInput = page.locator('#email');
+    const phoneInput = page.locator('#telefon');
     const submitBtn = page.locator('button[type="submit"]');
 
     await expect(form).toHaveAttribute('action', 'https://formsubmit.co/cesta-zmeny@email.cz');
     await expect(nameInput).toBeVisible();
-    await expect(contactInput).toBeVisible();
+    await expect(emailInput).toBeVisible();
+    await expect(phoneInput).toBeVisible();
+    await expect(emailInput).toHaveAttribute('required', '');
+    await expect(phoneInput).toHaveAttribute('required', '');
+    await expect(emailInput).toHaveAttribute('type', 'email');
+    await expect(phoneInput).toHaveAttribute('type', 'tel');
     await expect(submitBtn).toBeVisible();
     await expect(page.locator('#form-success')).toBeHidden();
+    await expect(page.locator('#contact-input')).toHaveCount(0);
 
     // Vyzkoušet vepsání. Formulář se neodesílá, aby na e-mail nepřišla testovací zpráva.
     await nameInput.fill('Jan Novák');
     await expect(nameInput).toHaveValue('Jan Novák');
+    await emailInput.fill('jan@priklad.cz');
+    await phoneInput.fill('+420 604 123 456');
+    await expect(emailInput).toHaveValue('jan@priklad.cz');
+    await expect(phoneInput).toHaveValue('+420 604 123 456');
+
+    const validity = await form.evaluate((formEl) => {
+      const email = formEl.querySelector('#email');
+      const phone = formEl.querySelector('#telefon');
+      email.value = '';
+      phone.value = '221 123 456';
+      const missingBoth = !formEl.checkValidity();
+      email.value = 'jan@priklad.cz';
+      const landlineRejected = !phone.checkValidity();
+      phone.value = '604123456';
+      const mobileAccepted = email.checkValidity() && phone.checkValidity();
+      return { missingBoth, landlineRejected, mobileAccepted };
+    });
+    expect(validity).toEqual({ missingBoth: true, landlineRejected: true, mobileAccepted: true });
+    await emailInput.fill('');
+    await phoneInput.fill('');
+    await submitBtn.click();
+    await expect(page).toHaveURL(/\/kontakt\.html$/);
+    await expect(form).toBeVisible();
     await expect(page.locator('#form-next')).toHaveValue(/odeslano=1/);
   });
 
@@ -233,7 +263,7 @@ test.describe('Interaktivní prvky a použitelnost na mobilu i desktopu', () => 
     const success = page.locator('#form-success');
     await expect(success).toBeVisible();
     await expect(success).toContainText('Vaše zpráva ke mně dorazila');
-    await expect(success).toContainText('Ozvu se vám na kontakt, který jste uvedli');
+    await expect(success).toContainText('Ozvu se vám na e-mail nebo na telefon, který jste uvedli');
     await expect(success.getByRole('link', { name: /Zavolat/ })).toBeVisible();
     await expect(page.locator('#contact-form')).toBeHidden();
     await expect(page.locator('#form-intro')).toBeHidden();

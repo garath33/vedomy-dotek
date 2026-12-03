@@ -132,7 +132,7 @@
             <span class="section-eyebrow">Děkuji</span>
             <h2>Vaše zpráva ke mně dorazila</h2>
             <p>
-              Jsem rád, že jste se ozvali. Ozvu se vám na kontakt, který jste uvedli, a společně najdeme čas, který vám bude vyhovovat. Do té doby si dopřejte chvíli klidu.
+              Jsem rád, že jste se ozvali. Ozvu se vám na e-mail nebo na telefon, který jste uvedli, a společně najdeme čas, který vám bude vyhovovat. Do té doby si dopřejte chvíli klidu.
             </p>
             <p>
               Když chcete termín domluvit hned, jsem na telefonu.
@@ -153,8 +153,13 @@
             </div>
 
             <div>
-              <label for="contact-input" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem;">Váš e-mail nebo telefon *</label>
-              <input type="text" id="contact-input" name="contact" required placeholder="email@priklad.cz nebo +420 777..." style="width: 100%; padding: 0.85rem 1rem; border: 1.5px solid var(--color-sand-border); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem;">
+              <label for="email" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem;">Váš e-mail *</label>
+              <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" placeholder="jana@priklad.cz" style="width: 100%; padding: 0.85rem 1rem; border: 1.5px solid var(--color-sand-border); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem;">
+            </div>
+
+            <div>
+              <label for="telefon" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem;">Váš mobilní telefon *</label>
+              <input type="tel" id="telefon" name="telefon" required autocomplete="tel" inputmode="tel" placeholder="+420 604 123 456" pattern="(\+420[ \-]?)?[67][0-9]{2}[ \-]?[0-9]{3}[ \-]?[0-9]{3}" title="Zadejte české mobilní číslo, například +420 604 123 456" style="width: 100%; padding: 0.85rem 1rem; border: 1.5px solid var(--color-sand-border); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem;">
             </div>
 
             <div>
